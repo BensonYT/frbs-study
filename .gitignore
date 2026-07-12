@@ -1,0 +1,10 @@
+# Ignore system files and logs
+.DS_Store
+Thumbs.db
+*.log
+.gemini/
+mcp/
+tasks/
+walkthrough.md
+task.md
+implementation_plan.md

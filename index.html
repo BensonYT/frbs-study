@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>即時互動文字雲 | Live Word Cloud</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- WordCloud2.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wordcloud2.js/1.2.2/wordcloud2.min.js"></script>
+</head>
+<body>
+  <div class="glass-bg-glow"></div>
+  
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <i class="fa-solid fa-cloud-bolt cloud-icon-glow"></i>
+        <h1>Live <span>Word Cloud</span></h1>
+      </div>
+      <p class="subtitle">輸入任何你想說的字詞，即時在文字雲牆上呈現！</p>
+      <div class="status-badge" id="connection-status">
+        <span class="status-dot pulsing"></span>
+        <span class="status-text">正在連接 Firebase...</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Submission Card -->
+      <section class="card submission-card">
+        <div class="card-header">
+          <i class="fa-solid fa-paper-plane text-gradient-icon"></i>
+          <h2>送出您的詞彙</h2>
+        </div>
+        <form id="word-form" class="word-form">
+          <div class="input-group">
+            <input type="text" id="word-input" placeholder="請輸入單字或詞彙 (限 15 字)..." maxlength="15" autocomplete="off" required>
+            <label for="word-input" class="floating-label">請輸入單字或詞彙...</label>
+            <span class="char-counter"><span id="char-count">0</span>/15</span>
+          </div>
+          <button type="submit" id="submit-btn">
+            <span>發送詞彙</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+        <div class="alert-box success-alert hidden" id="success-alert">
+          <i class="fa-solid fa-circle-check"></i> 詞彙送出成功！已加入文字雲！
+        </div>
+        <div class="alert-box error-alert hidden" id="error-alert">
+          <i class="fa-solid fa-circle-xmark"></i> 送出失敗，請重試。
+        </div>
+      </section>
+
+      <!-- Word Cloud Display Card -->
+      <section class="card cloud-card">
+        <div class="card-header">
+          <i class="fa-solid fa-wand-magic-sparkles text-gradient-icon"></i>
+          <h2>即時文字雲牆</h2>
+          <button id="refresh-cloud-btn" class="icon-btn" title="手動重新排列">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+        </div>
+        <div class="canvas-wrapper">
+          <div id="cloud-empty-state" class="empty-state">
+            <i class="fa-solid fa-comment-dots"></i>
+            <p>目前還沒有人輸入詞彙，快成為第一個吧！</p>
+          </div>
+          <canvas id="word-cloud-canvas"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <!-- Stats Summary -->
+      <div class="stats-container">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-total-submissions">0</span>
+          <span class="stat-label">總送出次數</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-unique-words">0</span>
+          <span class="stat-label">不重複詞彙</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-most-popular">-</span>
+          <span class="stat-label">最熱門詞彙</span>
+        </div>
+      </div>
+      <p class="copyright">Firebase Study IRS Tools &copy; 2026. Made with ❤️ and AI.</p>
+    </footer>
+  </div>
+
+  <!-- Firebase Integration Script -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
